@@ -768,3 +768,102 @@ body:has(#home-screen:not(.hidden)) .site-footer { display: none; }
   font-size: 11px;
   font-weight: 700;
 }
+
+/* =====================================
+   スマートフォン専用：チーム一覧画面
+===================================== */
+@media (max-width: 650px) {
+
+  /* チーム一覧画面の余白 */
+  #teams-screen {
+    padding: 4px 0 20px;
+  }
+
+  /* 戻るボタン */
+  #teams-screen .toolbar {
+    position: static;
+    display: flex;
+    justify-content: flex-start;
+    margin: 0 0 10px;
+  }
+
+  #teams-screen .toolbar .text-button {
+    position: static;
+    transform: none;
+    padding: 6px 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* 市町村名の見出し */
+  #teams-screen .section-heading {
+    margin: 8px 0;
+  }
+
+  #teams-screen .section-heading h2 {
+    font-size: 21px;
+  }
+
+  /* 種別フィルター */
+  #teams-screen .filter-tabs {
+    width: 100%;
+    margin: 10px 0;
+    padding: 4px;
+  }
+
+  #teams-screen .filter-tab {
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+
+  /* チーム一覧 */
+  #teams-screen .team-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* チームカード */
+  #teams-screen .team-card {
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  /* チームアイコン */
+  #teams-screen .team-symbol {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  /* チーム名 */
+  #teams-screen .team-card h3 {
+    font-size: 14px !important;
+    line-height: 1.4;
+    margin: 0 0 2px;
+  }
+
+  /* チームの補足情報 */
+  #teams-screen .team-card p {
+    font-size: 11px;
+  }
+
+  /* 右側の矢印 */
+  #teams-screen .card-arrow {
+    font-size: 18px;
+  }
+
+  /* 市町村別一覧の見出し */
+  #teams-screen .municipality-group-title {
+    font-size: 16px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+
+  /* 市町村別チームカード */
+  #teams-screen .municipality-group-cards {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
