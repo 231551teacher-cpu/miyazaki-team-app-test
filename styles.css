@@ -1,0 +1,770 @@
+@import url('data:text/css,');
+:root {
+  --green: #174b36;
+  --green-2: #23694a;
+  --mint: #e9f4ec;
+  --cream: #fbfaf5;
+  --ink: #1c2a23;
+  --muted: #64736b;
+  --line: #dce5de;
+  --white: #fff;
+  --shadow: 0 10px 30px rgba(23,75,54,.08);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+.site-header { display:flex; align-items:center; gap:12px; padding:18px max(20px, calc((100% - 1100px)/2)); background:var(--green); color:white; }
+.brand-mark { display:grid; place-items:center; width:48px; height:48px; border-radius:16px; background:#ffffff1c; font-size:27px; }
+.site-header h1 { margin:0; font-size:clamp(18px, 2.5vw, 25px); letter-spacing:.02em; }
+.eyebrow { margin:0 0 5px; font-size:11px; font-weight:800; letter-spacing:.13em; color:var(--green-2); }
+.site-header .eyebrow { color:#b9dfc7; }
+.app-shell { width:min(1100px, 100%); margin:0 auto; padding:24px 20px 48px; min-height:70vh; }
+.screen { animation:appear .18s ease-out; }
+.hidden { display:none !important; }
+.hero { padding:clamp(24px, 5vw, 48px); background:linear-gradient(125deg,#e7f3e8,#f7f7e9); border:1px solid #d9e9d9; border-radius:28px; }
+.hero h2 { margin:8px 0 12px; font-size:clamp(27px, 5vw, 46px); line-height:1.25; color:var(--green); }
+.hero p:last-child { max-width:650px; margin-bottom:0; color:#496356; }
+.section-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:32px 0 12px; }
+.section-heading h2 { margin:0; font-size:clamp(23px, 3vw, 30px); }
+.pill { padding:7px 13px; border-radius:999px; background:var(--mint); color:var(--green); font-size:13px; font-weight:700; white-space:nowrap; }
+.map-note, .muted { color:var(--muted); }
+.map-note { margin:0 0 16px; }
+.prefecture-map { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; padding:18px; border-radius:24px; background:#eaf0e9; border:1px solid #d8e3d8; }
+.map-region { min-height:74px; border:2px solid #fff; border-radius:15px 7px 15px 7px; background:#fff; color:var(--green); padding:8px 5px; font-weight:750; box-shadow:0 2px 5px #173c2510; transition:transform .15s, background .15s; }
+.map-region:hover, .map-region:focus-visible { transform:translateY(-2px); background:#d8efdc; outline:3px solid #83bb91; outline-offset:1px; }
+.map-region.city { background:#d6ead8; }
+.map-region.village { background:#f6f0d9; }
+.municipality-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.municipality-chip { border:1px solid var(--line); background:white; color:var(--ink); padding:9px 13px; border-radius:999px; }
+.municipality-chip:hover { border-color:var(--green-2); background:var(--mint); }
+.demo-note { font-size:12px; color:#7c6b43; margin-top:18px; }
+.toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.toolbar-wrap { flex-wrap:wrap; gap:8px; }
+.text-button { border:0; background:transparent; color:var(--green-2); padding:10px 0; font-weight:750; text-align:left; }
+.text-button:hover { text-decoration:underline; }
+.filter-tabs { display:flex; gap:8px; padding:6px; background:#eaf0e9; border-radius:16px; width:fit-content; max-width:100%; margin:18px 0 20px; }
+.filter-tab { border:0; background:transparent; color:#53645a; padding:10px 17px; border-radius:12px; font-weight:750; }
+.filter-tab.active { background:white; color:var(--green); box-shadow:0 2px 7px #173c2514; }
+.team-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.team-card { display:flex; align-items:center; gap:14px; width:100%; text-align:left; border:1px solid var(--line); border-radius:20px; padding:18px; background:white; box-shadow:0 3px 12px #173c2506; color:var(--ink); }
+.team-card:hover, .team-card:focus-visible { border-color:#86b795; box-shadow:var(--shadow); outline:none; }
+.team-symbol { flex:0 0 50px; width:50px; height:50px; display:grid; place-items:center; border-radius:16px; background:var(--mint); font-size:25px; }
+.team-card h3 { margin:0 0 5px; font-size:30px; font-weight:800; }
+.team-card p { margin:0; font-size:15px; color:var(--muted); }
+.card-arrow { margin-left:auto; color:var(--green-2); font-size:24px; }
+.empty-state { text-align:center; padding:40px 20px; border:1px dashed #c9d8cc; border-radius:22px; background:#fff; }
+.empty-icon { font-size:34px; margin-bottom:8px; }
+.empty-state h3 { margin:0 0 7px; }
+.empty-state p { color:var(--muted); margin:0; }
+.detail-heading { margin:22px 0 24px; }
+.type-badge { display:inline-block; border-radius:999px; padding:5px 10px; background:var(--mint); color:var(--green); font-weight:800; font-size:12px; }
+.detail-heading h2 { margin:6px 0 0; font-size:clamp(25px,4vw,36px); }
+.detail-heading p { margin:8px 0 0; }
+.pdf-panel { background:white; border:1px solid var(--line); border-radius:24px; padding:clamp(24px,5vw,44px); text-align:center; box-shadow:var(--shadow); }
+.pdf-icon { display:grid; place-items:center; margin:0 auto 14px; width:70px; height:82px; border-radius:12px; background:#fbe9e5; color:#a63f2e; font-size:20px; font-weight:900; border:2px solid #f1cfc6; }
+.pdf-panel h3 { margin:0 0 8px; font-size:23px; }
+.pdf-panel p { color:var(--muted); }
+.primary-button { display:inline-block; text-decoration:none; margin:12px 0; padding:13px 22px; border-radius:14px; background:var(--green); color:white; font-weight:800; }
+.primary-button:hover { background:var(--green-2); }
+.pdf-hint { font-size:12px; }
+.pdf-viewer { display:block; width:100%; height: min(82vh, 980px); min-height:520px; border:1px solid var(--line); border-radius:12px; background:#f4f5f3; }
+.site-footer { text-align:center; border-top:1px solid var(--line); padding:22px 15px 30px; color:var(--muted); font-size:12px; }
+.site-footer p { margin:3px; }
+@keyframes appear { from { opacity:.4; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width:700px) {
+  .app-shell { padding:16px 14px 32px; }
+  .prefecture-map { grid-template-columns:repeat(3,minmax(0,1fr)); padding:10px; gap:6px; }
+  .map-region { min-height:68px; font-size:13px; }
+  .team-list { grid-template-columns:1fr; }
+  .filter-tabs { width:100%; }
+  .filter-tab { flex:1; padding:10px 5px; font-size:13px; }
+  .pdf-viewer { height:72vh; min-height:420px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+
+/* Interactive geographic SVG map */
+.map-canvas { display:block; padding:14px; overflow:hidden; min-height:260px; }
+.map-canvas svg { display:block; width:100%; height:auto; max-height:780px; margin:0 auto; }
+.map-canvas .municipality { fill:#fdfefb; stroke:#6b8975; stroke-width:1.35; vector-effect:non-scaling-stroke; cursor:pointer; transition:fill .12s, stroke .12s; }
+.map-canvas .municipality:hover, .map-canvas .municipality:focus { fill:#c5e7ce; stroke:#174b36; stroke-width:2.5; outline:none; }
+.map-canvas .municipality:focus-visible { stroke:#b86b2a; stroke-width:3.5; }
+.map-canvas .municipality.has-teams { fill:#e3f2df; }
+.map-canvas .municipality.has-teams:hover { fill:#bde3c5; }
+.map-canvas .map-label { fill:#174b36; font-size:12px; font-weight:700; pointer-events:none; text-anchor:middle; paint-order:stroke; stroke:#fff; stroke-width:3px; stroke-linejoin:round; }
+.map-canvas .map-loading { padding:42px 16px; text-align:center; color:var(--muted); }
+.map-status { color:var(--muted); font-size:12px; margin:10px 2px 0; }
+@media (max-width:700px) { .map-canvas { padding:6px; } .map-canvas .map-label { font-size:15px; } }
+
+/* PDF以外の画像形式（JPG/JPEG/PNG）の紹介資料 */
+.image-panel { background:white; border:1px solid var(--line); border-radius:24px; padding:clamp(18px,4vw,36px); text-align:center; box-shadow:var(--shadow); }
+.image-panel h3 { margin:0 0 16px; font-size:23px; }
+.material-image { display:block; width:90%; max-width:100%; max-height:none; height:auto; object-fit:contain; margin:0 auto; border-radius:10px; }
+.image-panel .pdf-hint { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+
+/* =================================
+   トップ画面を1画面に収める調整
+================================= */
+
+/* トップ画面の余白を縮小 */
+#home-screen {
+  padding-bottom: 0;
+}
+
+/* ヘッダーをコンパクトに */
+.site-header {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  font-size: 23px;
+}
+
+/* メイン部分 */
+.app-shell {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  min-height: 0;
+}
+
+/* タイトル部分 */
+.hero {
+  padding: 14px 24px;
+  border-radius: 18px;
+}
+
+.hero h2 {
+  margin: 4px 0 6px;
+  font-size: clamp(22px, 3vw, 32px);
+}
+
+.hero p:last-child {
+  font-size: 13px;
+}
+
+/* 市町村選択の見出し */
+.section-heading {
+  margin: 12px 0 5px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 2px;
+}
+
+/* 地図の説明 */
+.map-note {
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+
+/* 市町村一覧ボタンを非表示 */
+#municipality-list {
+  display: none !important;
+}
+
+/* 地図の表示領域 */
+.map-canvas {
+  height: calc(100vh - 340px);
+  min-height: 250px;
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 地図全体を領域内に収める */
+.map-canvas svg {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* 地図下の余白 */
+.map-status {
+  margin-top: 2px;
+}
+
+/* トップ画面ではフッターを隠す */
+body:has(#home-screen:not(.hidden)) .site-footer {
+  display: none;
+}
+
+/* スマートフォン */
+@media (max-width: 700px) {
+  .app-shell {
+    padding: 8px 10px;
+  }
+
+  .hero {
+    padding: 12px 15px;
+  }
+
+  .hero h2 {
+    font-size: 21px;
+  }
+
+  .section-heading {
+    margin: 8px 0 4px;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+
+  .map-canvas {
+    height: calc(100vh - 300px);
+    min-height: 220px;
+  }
+}
+/* =================================
+   チーム一覧画面の上部余白を縮小
+================================= */
+
+/* チーム一覧画面の上余白 */
+#teams-screen {
+  padding-top: 0;
+}
+
+/* 戻るボタン周辺 */
+#teams-screen .toolbar {
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+/* STEP 02・市町村名の見出し */
+#teams-screen .section-heading {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* チーム数 */
+#teams-screen .section-heading p {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+/* 種別フィルター */
+#teams-screen .filter-tabs {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+
+/* =========================================
+   2026 ホーム画面デザイン：ひなたっ子DONカラー
+   黄色・オレンジを主役にし、黒は文字と縁取りに限定
+========================================= */
+:root {
+  --sun-yellow: #ffe500;
+  --sun-orange: #f47721;
+  --sport-ink: #171717;
+  --field-green: #238a43;
+}
+body {
+  background: #fff9df;
+  color: var(--sport-ink);
+}
+.site-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 178px;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px clamp(18px, 4vw, 58px);
+  color: var(--sport-ink);
+  background:
+    repeating-linear-gradient(116deg, transparent 0 78px, rgba(255,255,255,.34) 79px 86px, transparent 87px 132px),
+    linear-gradient(112deg, #fff000 0%, #ffdf00 54%, #ffb21c 100%);
+  border-bottom: 5px solid var(--sun-orange);
+}
+.site-header::before,
+.site-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  height: 13px;
+  background: var(--sun-orange);
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+.site-header::before { width: 38%; right: -4%; top: 27px; }
+.site-header::after { width: 27%; left: -5%; bottom: 20px; background: #fff; }
+.brand-mark {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: #d72e2e;
+  background: #fff;
+  border: 3px solid var(--sport-ink);
+  box-shadow: 3px 4px 0 var(--sun-orange);
+  font-size: 31px;
+}
+.header-copy { position: relative; z-index: 1; }
+.site-header .eyebrow {
+  color: var(--sport-ink);
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: .16em;
+  margin: 0 0 2px;
+}
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 58px);
+  line-height: 1.08;
+  font-weight: 1000;
+  letter-spacing: .015em;
+  color: #fff;
+  -webkit-text-stroke: 1.5px var(--sport-ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 4px 0 var(--sport-ink), 6px 7px 0 var(--sun-orange);
+}
+.header-subtitle {
+  margin: 9px 0 0;
+  display: inline-block;
+  padding: 3px 12px;
+  color: #fff;
+  background: var(--sport-ink);
+  font-size: clamp(12px, 1.5vw, 16px);
+  font-weight: 850;
+  transform: skewX(-7deg);
+}
+.header-balls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+.decor-ball, .category-ball {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 3px solid #222;
+  box-shadow: 0 5px 0 rgba(0,0,0,.15), inset -7px -7px 0 rgba(0,0,0,.08);
+  background: #fff;
+}
+.softball-ball { background: #ffed00; }
+.baseball-ball::before, .baseball-ball::after,
+.softball-ball::before, .softball-ball::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  width: 28%;
+  height: 78%;
+  border: 3px solid #d52e2e;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+}
+.baseball-ball::before, .softball-ball::before { left: 15%; transform: rotate(-28deg); }
+.baseball-ball::after, .softball-ball::after { right: 15%; transform: rotate(-28deg); }
+.app-shell {
+  width: min(1500px, 100%);
+  padding: 18px clamp(12px, 2.5vw, 34px) 24px;
+  min-height: 0;
+}
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, .92fr);
+  gap: clamp(14px, 2vw, 26px);
+  align-items: stretch;
+}
+.map-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 5px 0 rgba(35, 31, 10, .13), 0 12px 28px rgba(82, 62, 0, .12);
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 10px 20px;
+  background: linear-gradient(100deg, #ffe500, #ffed54);
+  border-bottom: 3px solid #f3a51a;
+}
+.pin-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50% 50% 50% 8px;
+  transform: rotate(-45deg);
+  color: white;
+  background: #ef4438;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 0 #a72a1f;
+  font-size: 0;
+}
+.pin-icon::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+}
+.panel-heading .eyebrow {
+  color: #8c5100;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .13em;
+}
+.panel-heading h2 {
+  margin: 0;
+  color: var(--sport-ink);
+  font-size: clamp(20px, 2.4vw, 30px);
+  line-height: 1.2;
+  font-weight: 950;
+}
+.heading-arrows {
+  margin-left: auto;
+  color: var(--sun-orange);
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 1000;
+}
+.map-note {
+  margin: 0;
+  padding: 8px 16px 2px;
+  color: #333;
+  font-size: 20px;
+  font-weight: 750;
+}
+.prefecture-map.map-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(67vh, 730px);
+  min-height: 440px;
+  margin: 0 10px 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 18% 15%, rgba(255,255,255,.8) 0 2%, transparent 18%),
+    linear-gradient(180deg, #83d5f7 0%, #d4f2ff 57%, #a6d989 58%, #4ca84b 100%);
+}
+.map-canvas svg {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,.12));
+}
+.map-canvas .municipality {
+  fill: #36a94d;
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+.map-canvas .municipality:nth-of-type(4n) { fill: #4fba55; }
+.map-canvas .municipality.has-teams { fill: #ffb52e; }
+.map-canvas .municipality:hover,
+.map-canvas .municipality:focus {
+  fill: #ff8b22;
+  stroke: #fff;
+  stroke-width: 3.4;
+}
+.map-canvas .map-label {
+  fill: #17251b;
+  font-size: 13px;
+  font-weight: 950;
+  stroke: #fff;
+  stroke-width: 3.6px;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+.map-status {
+  margin: 0 14px 10px;
+  color: #52624f;
+  font-size: 11px;
+  font-weight: 650;
+}
+.home-side {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.8vh, 20px);
+  min-width: 0;
+}
+.category-card {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  min-height: 155px;
+  padding: 18px clamp(14px, 2vw, 26px);
+  border: 4px solid #fff;
+  border-radius: 28px;
+  background: linear-gradient(120deg, #fff 0%, #fffdf4 100%);
+  box-shadow: 0 5px 0 rgba(35,31,10,.13), 0 10px 22px rgba(82,62,0,.1);
+}
+.category-ball {
+  width: clamp(68px, 7vw, 104px);
+  height: clamp(68px, 7vw, 104px);
+  border-width: 2px;
+}
+.category-card h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 34px);
+  line-height: 1.2;
+  font-weight: 950;
+  white-space: nowrap;
+}
+.category-arrow, .callout-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--sun-orange);
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 800;
+}
+.materials-callout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 132px;
+  margin-top: auto;
+  padding: 16px clamp(12px, 1.8vw, 22px);
+  border: 4px solid #fff;
+  border-radius: 28px;
+  color: #fff;
+  background: linear-gradient(115deg, #ff9d18, #f05218);
+  box-shadow: 0 5px 0 rgba(35,31,10,.17), 0 10px 22px rgba(82,62,0,.12);
+}
+.document-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 66px;
+  border: 3px solid #fff;
+  border-radius: 12px;
+  color: var(--sun-orange);
+  background: #fff;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+}
+.materials-callout h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(22px, 2.5vw, 32px);
+  line-height: 1.15;
+  font-weight: 1000;
+  text-shadow: 2px 2px 0 #a83b12;
+  white-space: nowrap;
+}
+.materials-callout p {
+  margin: 6px 0 0;
+  color: #fffbe6;
+  font-size: clamp(11px, 1.2vw, 14px);
+  font-weight: 800;
+}
+.callout-arrow {
+  flex-basis: 34px;
+  width: 34px;
+  height: 34px;
+  color: var(--sun-orange);
+  background: #fff;
+}
+#home-screen .municipality-list { display: none !important; }
+#home-screen .section-heading, #home-screen > .hero { display: none; }
+body:has(#home-screen:not(.hidden)) .site-footer { display: none; }
+
+@media (max-width: 850px) {
+  .site-header { min-height: 145px; }
+  .header-balls { gap: 6px; }
+  .decor-ball { width: 52px; height: 52px; }
+  .home-layout { grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); }
+  .category-card { min-height: 125px; }
+  .materials-callout { min-height: 112px; }
+  .category-ball { width: 64px; height: 64px; }
+}
+@media (max-width: 650px) {
+  .site-header {
+    min-height: 132px;
+    justify-content: flex-start;
+    padding: 16px 14px;
+    gap: 10px;
+  }
+  .brand-mark { width: 42px; height: 42px; flex-basis: 42px; font-size: 22px; }
+  .site-header .eyebrow { font-size: 9px; letter-spacing: .08em; }
+  .site-header h1 { font-size: clamp(24px, 7vw, 36px); text-shadow: 2px 3px 0 var(--sport-ink), 4px 5px 0 var(--sun-orange); }
+  .header-subtitle { margin-top: 7px; font-size: 10px; }
+  .header-balls { display: none; }
+  .app-shell { padding: 12px 10px 20px; }
+  .home-layout { grid-template-columns: 1fr; gap: 14px; }
+  .panel-heading { min-height: 64px; padding: 8px 12px; }
+  .panel-heading h2 { font-size: 20px; }
+  .prefecture-map.map-canvas {
+    height: min(68vh, 620px);
+    min-height: 380px;
+    margin: 0 5px 5px;
+  }
+  .map-canvas .map-label { font-size: 15px; stroke-width: 4px; }
+  .home-side { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .category-card {
+    min-height: 108px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 6px;
+    border-radius: 20px;
+  }
+  .category-ball { width: 54px; height: 54px; }
+  .category-card h2 { font-size: clamp(16px, 4.3vw, 21px); }
+  .category-arrow { display: none; }
+  .materials-callout {
+    grid-column: 1 / -1;
+    min-height: 92px;
+    margin-top: 0;
+    padding: 10px 12px;
+    border-radius: 20px;
+  }
+  .document-icon { flex-basis: 46px; width: 46px; height: 52px; font-size: 32px; }
+  .materials-callout h2 { font-size: 22px; }
+  .materials-callout p { font-size: 11px; }
+  .callout-arrow { flex-basis: 30px; width: 30px; height: 30px; }
+}
+
+/* 3つのメニューを実際に操作できるボタンとして表示 */
+.category-card,
+.materials-callout {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.category-card:hover,
+.category-card:focus-visible,
+.materials-callout:hover,
+.materials-callout:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 rgba(35,31,10,.12), 0 16px 28px rgba(82,62,0,.16);
+  outline: 3px solid #e76b18;
+  outline-offset: 3px;
+}
+.category-card:active,
+.materials-callout:active { transform: translateY(0); }
+.home-side { gap: clamp(12px, 1.8vh, 18px); }
+.materials-callout { margin-top: 0; }
+.category-ball.ball-art,
+.team-symbol.ball-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
+.category-ball.ball-art { width: clamp(68px, 7vw, 104px); height: clamp(68px, 7vw, 104px); }
+.ball-art svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 1px rgba(0,0,0,.18)); }
+.ball-face { fill: #fff; stroke: #242424; stroke-width: 2.2; }
+.ball-art-softball .ball-face { fill: #ffeb00; }
+.ball-seams { fill: none; stroke: #d92f32; stroke-width: 3.2; stroke-linecap: round; }
+.ball-stitch { fill: none; stroke: #d92f32; stroke-width: 1.7; stroke-linecap: round; }
+.team-symbol.ball-art { width: 50px; height: 50px; }
+.team-symbol.ball-art svg { width: 100%; height: 100%; }
+
+/* 種別・資料メニューから開く市町村別一覧 */
+.team-list.is-grouped { display: block; }
+.municipality-group { margin: 0 0 26px; }
+.municipality-group-title {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 6px solid #f47719;
+  border-radius: 0 12px 12px 0;
+  background: #fff2b8;
+  color: #272313;
+  font-size: 21px;
+  font-weight: 900;
+}
+.municipality-group-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.team-info { min-width: 0; }
+.team-card .team-symbol { padding: 0; background: transparent; }
+.materials-copy { display: block; min-width: 0; }
+.materials-title { display: block; color: #fff; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.15; font-weight: 1000; text-shadow: 2px 2px 0 #a83b12; white-space: nowrap; }
+.materials-description { display: block; margin-top: 6px; color: #fffbe6; font-size: clamp(11px, 1.2vw, 14px); font-weight: 800; }
+@media (max-width: 650px) {
+  .category-ball.ball-art { width: 54px; height: 54px; }
+  .municipality-group-title { font-size: 18px; }
+  .municipality-group-cards { grid-template-columns: 1fr; gap: 9px; }
+  .materials-title { font-size: 22px; }
+}
+.decor-ball.ball-art {
+  display: block;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.brand-mark { overflow: hidden; }
+.brand-mark-art { display: block; width: 100%; height: 100%; }
+/* PNG形式のボール画像 */
+.ball-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* 全域マップへ戻るボタンを画面左側に固定 */
+#teams-screen > .toolbar .text-button {
+  position: fixed;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+
+  padding: 14px 18px;
+  background: #fff;
+  border: 2px solid #f47721;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.15);
+
+  font-size: 15px;
+  font-weight: 800;
+}
+/* チーム詳細画面：チーム一覧へ戻るボタンを左側に固定 */
+#detail-screen > .toolbar .text-button:first-child {
+  position: fixed;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+
+  padding: 14px 18px;
+  background: #fff;
+  border: 2px solid #f47721;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.15);
+
+  font-size: 15px;
+  font-weight: 800;
+}
