@@ -866,4 +866,17 @@ body:has(#home-screen:not(.hidden)) .site-footer { display: none; }
     gap: 8px;
   }
 }
+/* スマートフォン：詳細画面の戻るボタンを小さくする */
+@media (max-width: 650px) {
+  #detail-screen .toolbar .text-button {
+    padding: 5px 9px;
+    font-size: 12px;
+    min-height: auto;
+    border-radius: 8px;
+  }
+
+  #detail-screen .toolbar {
+    margin-bottom: 6px;
+  }
+}
 
