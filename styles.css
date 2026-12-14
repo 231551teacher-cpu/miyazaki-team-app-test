@@ -50,7 +50,7 @@ button { cursor: pointer; }
 .team-card { display:flex; align-items:center; gap:14px; width:100%; text-align:left; border:1px solid var(--line); border-radius:20px; padding:18px; background:white; box-shadow:0 3px 12px #173c2506; color:var(--ink); }
 .team-card:hover, .team-card:focus-visible { border-color:#86b795; box-shadow:var(--shadow); outline:none; }
 .team-symbol { flex:0 0 50px; width:50px; height:50px; display:grid; place-items:center; border-radius:16px; background:var(--mint); font-size:25px; }
-.team-card h3 { margin:0 0 5px; font-size:30px; font-weight:800; }
+.team-card h3 { margin:0 0 5px; font-size:15px; font-weight:800; }
 .team-card p { margin:0; font-size:15px; color:var(--muted); }
 .card-arrow { margin-left:auto; color:var(--green-2); font-size:24px; }
 .empty-state { text-align:center; padding:40px 20px; border:1px dashed #c9d8cc; border-radius:22px; background:#fff; }
