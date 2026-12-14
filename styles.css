@@ -866,17 +866,22 @@ body:has(#home-screen:not(.hidden)) .site-footer { display: none; }
     gap: 8px;
   }
 }
-/* スマートフォン：詳細画面の戻るボタンを小さくする */
+/* スマートフォン：詳細画面の戻るボタンを上部固定 */
 @media (max-width: 650px) {
+  #detail-screen .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    margin: 0 -10px 8px;
+    padding: 8px 10px;
+    background: #fff9df;
+  }
+
   #detail-screen .toolbar .text-button {
     padding: 5px 9px;
     font-size: 12px;
     min-height: auto;
     border-radius: 8px;
-  }
-
-  #detail-screen .toolbar {
-    margin-bottom: 6px;
   }
 }
 
