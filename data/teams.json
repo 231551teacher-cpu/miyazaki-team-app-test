@@ -315,6 +315,13 @@
       "pdf": "assets/pdf/沖水ジャイアンツ.jpg"
     },
     {
+      "id": "team-cffde9e6405e",
+      "name": "沖水ベースボール",
+      "municipality": "都城市",
+      "type": "baseball",
+      "pdf": "assets/pdf/沖水ベースボール.png"
+    },
+    {
       "id": "team-5d689c270451",
       "name": "小戸第二レッドソックス",
       "municipality": "宮崎市",
@@ -565,6 +572,13 @@
       "municipality": "小林市",
       "type": "baseball",
       "pdf": ""
+    },
+    {
+      "id": "team-40b35234beca",
+      "name": "小林南野球スポーツ少年団",
+      "municipality": "小林市",
+      "type": "baseball",
+      "pdf": "assets/pdf/小林南野球スポーツ少年団.jpg"
     },
     {
       "id": "team-1d412bfea61d",
@@ -1321,20 +1335,6 @@
       "municipality": "宮崎市",
       "type": "baseball",
       "pdf": "assets/pdf/鰐塚ジャイアンツ.jpg"
-    },
-    {
-      "id": "team-cffde9e6405e",
-      "name": "沖水ベースボール",
-      "municipality": "都城市",
-      "type": "baseball",
-      "pdf": "assets/pdf/沖水ベースボール.png"
-    },
-    {
-      "id": "team-40b35234beca",
-      "name": "小林南野球スポーツ少年団",
-      "municipality": "小林市",
-      "type": "baseball",
-      "pdf": "assets/pdf/小林南野球スポーツ少年団.jpg"
     }
   ]
 }
